@@ -26,19 +26,25 @@
                         <tr>
                             <td>{{ $testimonial->id }}</td>
                             <td>
-                                <img src="{{ asset('storage/' . $testimonial->image) }}" alt="{{ $testimonial->name }}" width="60" class="rounded">
+                                @if($testimonial->image)
+                                    <img src="{{ asset('storage/' . $testimonial->image) }}" alt="{{ $testimonial->name }}" width="60" class="rounded">
+                                @else
+                                    <span class="text-muted">Aucune image</span>
+                                @endif
                             </td>
                             <td>{{ $testimonial->name }}</td>
                             <td>{{ $testimonial->job }}</td>
-                            <td>{{ $testimonial->description }}</td>
-                            <td class="d-flex gap-1">
-                                <a href="{{ route('back.testimonials.show', $testimonial) }}" class="btn btn-sm btn-info text-white">Voir</a>
-                                <a href="{{ route('back.testimonials.edit', $testimonial) }}" class="btn btn-sm btn-warning">Modifier</a>
-                                <form action="{{ route('back.testimonials.destroy', $testimonial) }}" method="POST" onsubmit="return confirm('Confirmer la suppression ?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
-                                </form>
+                            <td>{{ \Illuminate\Support\Str::limit($testimonial->description, 80) }}</td>
+                            <td>
+                                <div class="d-flex gap-1 align-items-center">
+                                    <a href="{{ route('back.testimonials.show', $testimonial) }}" class="btn btn-sm btn-info text-white">Voir</a>
+                                    <a href="{{ route('back.testimonials.edit', $testimonial) }}" class="btn btn-sm btn-warning">Modifier</a>
+                                    <form action="{{ route('back.testimonials.destroy', $testimonial) }}" method="POST" onsubmit="return confirm('Confirmer la suppression ?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty

@@ -17,7 +17,7 @@
                             <p>{{ \Illuminate\Support\Str::limit($post->description, 110) }}</p>
                             <div class="meta">
                                 <span>par <strong>{{ $post->author }}</strong></span>
-                                <span>le {{ $post->created_at->format('d/m/Y') }}</span>
+                                <span>le {{ optional($post->created_at)->format('d/m/Y') }}</span>
                             </div>
                         </div>
                     </div>

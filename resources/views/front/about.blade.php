@@ -1,21 +1,21 @@
 @extends('front.layout.layout')
 
-@section('title', 'About us')
+@section('title', 'À propos - Meubles Tozeur')
 
 @section('content')
     <div class="hero">
         <div class="container">
-            <div class="row justify-content-between align-items-center">
+            <div class="row justify-content-between">
                 <div class="col-lg-5">
                     <div class="intro-excerpt">
-                        <h1>About us</h1>
-                        <p class="mb-4">Meubles Tozeur allie élégance, confort et matériaux durables pour votre maison.</p>
-                        <p><a href="{{ route('front.shop') }}" class="btn btn-secondary me-2">Boutique</a></p>
+                        <h1>À propos</h1>
+                        <p class="mb-4">Meubles Tozeur accompagne vos projets d'aménagement intérieur avec des pièces durables et élégantes.</p>
+                        <p><a href="{{ route('front.shop') }}" class="btn btn-secondary me-2">Découvrir la boutique</a></p>
                     </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="hero-img-wrap">
-                        <img src="{{ asset('furni/images/couch.png') }}" class="img-fluid" alt="About Meubles Tozeur">
+                        <img src="{{ asset('furni/images/couch.png') }}" class="img-fluid" alt="À propos - Meubles Tozeur">
                     </div>
                 </div>
             </div>
@@ -26,40 +26,60 @@
         <div class="container">
             <div class="row justify-content-between align-items-center">
                 <div class="col-lg-6">
-                    <h2 class="section-title">Pourquoi choisir Meubles Tozeur ?</h2>
-                    <p>Nous concevons et sélectionnons des meubles adaptés à tous les styles d'intérieur.</p>
+                    <h2 class="section-title">Pourquoi choisir Meubles Tozeur</h2>
+                    <p>Nous sélectionnons des meubles fonctionnels et esthétiques adaptés à chaque espace de vie.</p>
+
+                    <div class="row my-5">
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{{ asset('furni/images/truck.svg') }}" alt="Livraison" class="img-fluid">
+                                </div>
+                                <h3>Livraison rapide</h3>
+                                <p>Service de livraison organisé à Tozeur et dans les zones voisines.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{{ asset('furni/images/bag.svg') }}" alt="Qualité" class="img-fluid">
+                                </div>
+                                <h3>Qualité soignée</h3>
+                                <p>Finitions fiables et matériaux choisis pour durer au quotidien.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{{ asset('furni/images/support.svg') }}" alt="Conseil" class="img-fluid">
+                                </div>
+                                <h3>Accompagnement</h3>
+                                <p>Conseils pratiques pour harmoniser vos meubles et votre décoration.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <div class="feature">
+                                <div class="icon">
+                                    <img src="{{ asset('furni/images/return.svg') }}" alt="Service" class="img-fluid">
+                                </div>
+                                <h3>Relation de confiance</h3>
+                                <p>Un suivi clair et attentif avant et après votre commande.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
                 <div class="col-lg-5">
                     <div class="img-wrap">
-                        <img src="{{ asset('furni/images/why-choose-us-img.jpg') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('furni/images/why-choose-us-img.jpg') }}" alt="Intérieur Meubles Tozeur" class="img-fluid">
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="testimonial-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7 mx-auto text-center">
-                    <h2 class="section-title">Témoignages</h2>
-                </div>
-            </div>
-            <div class="row mt-4">
-                @forelse($testimonials ?? [] as $testimonial)
-                    <div class="col-md-4 mb-4">
-                        <div class="p-4 border rounded bg-white h-100">
-                            <p class="mb-3">{{ $testimonial->description }}</p>
-                            <h5 class="mb-0">{{ $testimonial->name }}</h5>
-                            <small class="text-muted">{{ $testimonial->role }}</small>
-                        </div>
-                    </div>
-                @empty
-                    <div class="col-12 text-center">
-                        <p>Aucun témoignage disponible pour le moment.</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </div>
+    @include('front.partials.posts_testimonials')
 @endsection
